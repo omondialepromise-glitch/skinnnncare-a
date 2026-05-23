@@ -1,0 +1,626 @@
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --iv:#FAF7F2;--ch:#F0E6D3;--ro:#C4956A;--dp:#7A4F2D;
+  --bl:#E8C5A0;--gd:#B8915A;--dk:#1C1410;--mt:#6B5744;
+  --cr:#FDF9F4;--bd:#E2D5C3;--wh:#FFFFFF;--sg:#4A7C59;
+}
+body{font-family:var(--font-sans,system-ui,sans-serif);background:var(--iv);color:var(--dk)}
+.hidden{display:none!important}
+.logo{font-family:var(--font-serif,Georgia,serif);font-size:36px;font-weight:300;letter-spacing:9px;color:var(--dk)}
+.logosub{font-size:9px;letter-spacing:4px;color:var(--ro);text-transform:uppercase;font-weight:500}
+
+/* LOGIN */
+#lwrap{background:#1E1008;padding:60px 20px;display:flex;justify-content:center;align-items:center;min-height:580px}
+.lcard{background:var(--cr);border-radius:20px;padding:44px 36px;width:360px;max-width:100%;text-align:center;border:1px solid var(--bd)}
+.lcard h2{font-family:var(--font-serif,Georgia,serif);font-size:17px;font-weight:400;color:var(--mt);margin:14px 0 26px;font-style:italic}
+.ig{margin-bottom:13px;text-align:left}
+.ig label{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--mt);font-weight:500;display:block;margin-bottom:4px}
+.ig input{width:100%;padding:10px 13px;border:1px solid var(--bd);border-radius:8px;background:var(--iv);font-size:13px;color:var(--dk);outline:none;font-family:inherit}
+.ig input:focus{border-color:var(--ro)}
+.btnp{width:100%;padding:12px;background:var(--dp);color:white;border:none;border-radius:8px;font-size:10px;letter-spacing:2px;text-transform:uppercase;font-weight:500;cursor:pointer;margin-top:6px;font-family:inherit}
+.btnp:hover{opacity:.88}
+.lhint{font-size:11px;color:var(--mt);margin-top:12px}
+.lhint a{color:var(--ro);text-decoration:none;font-weight:500;cursor:pointer}
+
+/* NAV */
+#nav{background:var(--cr);border-bottom:1px solid var(--bd);padding:0 18px;display:flex;align-items:center;justify-content:space-between;height:54px;flex-wrap:wrap;gap:6px}
+.nl{font-family:var(--font-serif,Georgia,serif);font-size:21px;font-weight:300;letter-spacing:6px;color:var(--dk)}
+.nl b{color:var(--ro);font-weight:300}
+.ntabs{display:flex;gap:2px;flex-wrap:wrap}
+.nt{padding:5px 13px;border:none;background:none;font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--mt);cursor:pointer;border-radius:6px;transition:all .15s;font-weight:500;font-family:inherit}
+.nt:hover{background:var(--ch);color:var(--dk)}
+.nt.on{background:var(--ro);color:white}
+.nuser{font-size:11px;color:var(--mt);display:flex;align-items:center;gap:7px}
+.av{width:28px;height:28px;border-radius:50%;background:var(--dp);color:white;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:600}
+
+/* HERO */
+.hero{background:#1E1008;color:white;padding:52px 28px;text-align:center}
+.hero h1{font-family:var(--font-serif,Georgia,serif);font-size:40px;font-weight:300;letter-spacing:2px;margin-bottom:10px;line-height:1.15}
+.hero h1 i{color:var(--bl);font-style:italic}
+.hero p{font-size:13px;color:rgba(255,255,255,.58);letter-spacing:.4px;margin-bottom:26px;line-height:1.8;max-width:420px;margin-left:auto;margin-right:auto}
+.hbtns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.bol{padding:9px 20px;border:1px solid rgba(255,255,255,.3);background:transparent;color:white;border-radius:7px;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;font-family:inherit;font-weight:500}
+.bol:hover{background:rgba(255,255,255,.08)}
+.bg{padding:9px 20px;background:var(--ro);color:white;border:none;border-radius:7px;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;font-family:inherit;font-weight:500}
+.bg:hover{opacity:.88}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;padding:32px 20px;max-width:860px;margin:0 auto}
+.fc{background:var(--wh);border:1px solid var(--bd);border-radius:13px;padding:22px 18px;text-align:center;transition:transform .2s}
+.fc:hover{transform:translateY(-3px)}
+.fi{font-size:26px;margin-bottom:10px}
+.fc h3{font-family:var(--font-serif,Georgia,serif);font-size:16px;font-weight:500;margin-bottom:5px}
+.fc p{font-size:11px;color:var(--mt);line-height:1.6}
+
+/* SEC */
+.sec{padding:28px 20px;max-width:860px;margin:0 auto}
+.stit{font-family:var(--font-serif,Georgia,serif);font-size:28px;font-weight:400;margin-bottom:3px}
+.ssub{font-size:11px;color:var(--mt);letter-spacing:.4px;margin-bottom:20px}
+
+/* QUIZ */
+.quiz{background:var(--wh);border:1px solid var(--bd);border-radius:15px;padding:24px}
+.qg{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:18px}
+.qf label{font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:var(--mt);font-weight:500;display:block;margin-bottom:4px}
+.qf select,.qf textarea{width:100%;padding:9px 12px;border:1px solid var(--bd);border-radius:7px;background:var(--iv);font-size:12px;color:var(--dk);outline:none;font-family:inherit}
+.qf select:focus,.qf textarea:focus{border-color:var(--ro)}
+.qf textarea{resize:vertical;min-height:66px}
+.qfw{grid-column:1/-1}
+.btna{padding:11px 28px;background:var(--dp);color:white;border:none;border-radius:8px;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;font-weight:500;cursor:pointer;font-family:inherit}
+.btna:hover{opacity:.86}
+#ares{margin-top:20px;background:var(--iv);border:1px solid var(--bl);border-radius:14px;padding:24px;display:none}
+#ares.on{display:block}
+.srow{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.sci{width:58px;height:58px;border-radius:50%;background:var(--dp);display:flex;flex-direction:column;align-items:center;justify-content:center;color:white;font-size:19px;font-weight:600;line-height:1;flex-shrink:0}
+.sci small{font-size:8px;font-weight:400;opacity:.8}
+.sih h3{font-family:var(--font-serif,Georgia,serif);font-size:20px;font-weight:500}
+.sih p{font-size:11px;color:var(--mt)}
+.tags{display:flex;flex-wrap:wrap;gap:5px;margin:10px 0}
+.tag{padding:3px 11px;background:var(--ch);border-radius:14px;font-size:9px;letter-spacing:.7px;color:var(--dp);font-weight:500;text-transform:uppercase}
+.rb{font-size:12.5px;line-height:1.85;color:var(--dk)}
+.rb strong{font-weight:600;color:var(--dp)}
+.rb ul{padding-left:16px;margin:6px 0}
+.rb li{margin-bottom:3px}
+.dots span{width:5px;height:5px;border-radius:50%;background:var(--ro);display:inline-block;animation:bop 1.1s infinite;margin:0 2px}
+.dots span:nth-child(2){animation-delay:.2s}
+.dots span:nth-child(3){animation-delay:.4s}
+@keyframes bop{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-6px)}}
+
+/* CHAT */
+.cwrap{display:grid;grid-template-columns:200px 1fr;border:1px solid var(--bd);border-radius:14px;overflow:hidden;background:var(--wh);margin:0 20px 28px}
+.cside{background:var(--cr);border-right:1px solid var(--bd);padding:16px 10px}
+.slbl{font-size:8px;letter-spacing:2px;text-transform:uppercase;color:var(--mt);margin-bottom:10px;padding:0 5px;font-weight:500}
+.qt{padding:8px 9px;border-radius:7px;cursor:pointer;font-size:11px;color:var(--mt);transition:all .15s;margin-bottom:3px;line-height:1.35}
+.qt:hover{background:var(--ch);color:var(--dk)}
+.qt strong{display:block;font-size:10.5px;color:var(--dk);font-weight:500;margin-bottom:1px}
+.cmain{display:flex;flex-direction:column}
+.msgs{overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:12px;max-height:400px;min-height:360px}
+.msg{display:flex;gap:8px}
+.msg.u{flex-direction:row-reverse}
+.mav{width:30px;height:30px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600}
+.mav.l{background:var(--dp);color:white;font-family:var(--font-serif,Georgia,serif);font-size:14px}
+.mav.u{background:var(--ch);color:var(--dp)}
+.mb{padding:11px 14px;border-radius:13px;font-size:12px;line-height:1.7;max-width:460px}
+.msg.l .mb{background:var(--iv);border:1px solid var(--bd);border-radius:3px 13px 13px 13px;color:var(--dk)}
+.msg.u .mb{background:var(--dp);color:white;border-radius:13px 3px 13px 13px}
+.mb h4{font-family:var(--font-serif,Georgia,serif);font-size:15px;margin-bottom:5px;font-weight:500}
+.mb strong{font-weight:600}
+.mb ul{padding-left:15px;margin:5px 0}
+.mb li{margin-bottom:3px}
+.cinp{padding:12px 14px;background:var(--cr);border-top:1px solid var(--bd);display:flex;gap:7px;align-items:flex-end}
+.ctx{flex:1;padding:9px 12px;border:1px solid var(--bd);border-radius:9px;background:var(--wh);font-size:12px;color:var(--dk);resize:none;outline:none;min-height:38px;max-height:90px;font-family:inherit;line-height:1.4}
+.ctx:focus{border-color:var(--ro)}
+.sb{width:38px;height:38px;border-radius:9px;background:var(--dp);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.sb:hover{opacity:.82}
+.sb svg{fill:white;width:15px;height:15px}
+
+/* PRODUCTS */
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(195px,1fr));gap:14px;margin-top:14px}
+.pc{background:var(--wh);border:1px solid var(--bd);border-radius:13px;overflow:hidden;transition:transform .2s}
+.pc:hover{transform:translateY(-3px)}
+.pi{height:120px;display:flex;align-items:center;justify-content:center;background:var(--ch);font-size:42px}
+.pinfo{padding:13px}
+.pb{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--ro);font-weight:500;margin-bottom:2px}
+.pn{font-family:var(--font-serif,Georgia,serif);font-size:14px;font-weight:500;margin-bottom:4px}
+.pd{font-size:11px;color:var(--mt);line-height:1.5;margin-bottom:8px}
+.sbgs{display:flex;flex-wrap:wrap;gap:3px;margin-bottom:7px}
+.sbg{font-size:9px;padding:2px 7px;background:var(--ch);border-radius:7px;color:var(--dp);font-weight:500}
+.pft{display:flex;align-items:center;justify-content:space-between}
+.pp{font-size:13px;font-weight:600;color:var(--dk)}
+.ps{color:var(--gd);font-size:11px}
+.frow{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:10px}
+.fb{padding:6px 13px;border:1px solid var(--bd);background:var(--wh);border-radius:14px;font-size:10px;cursor:pointer;color:var(--mt);font-family:inherit;letter-spacing:.3px}
+.fb:hover,.fb.on{background:var(--ro);color:white;border-color:var(--ro)}
+
+/* REVIEWS */
+.rl{display:grid;grid-template-columns:1fr 1.2fr;gap:20px;align-items:start}
+.rform{background:var(--wh);border:1px solid var(--bd);border-radius:14px;padding:22px}
+.rform h3{font-family:var(--font-serif,Georgia,serif);font-size:20px;font-weight:500;margin-bottom:3px}
+.rform p{font-size:11px;color:var(--mt);margin-bottom:16px}
+.stars{display:flex;gap:4px;margin-bottom:14px}
+.star{font-size:24px;cursor:pointer;color:#D3C5B5;line-height:1;transition:transform .1s}
+.star.lit{color:var(--gd)}
+.star:hover{transform:scale(1.15)}
+.ff{margin-bottom:11px}
+.ff label{font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:var(--mt);font-weight:500;display:block;margin-bottom:4px}
+.ff input,.ff textarea,.ff select{width:100%;padding:9px 12px;border:1px solid var(--bd);border-radius:7px;background:var(--cr);font-size:12px;color:var(--dk);outline:none;font-family:inherit}
+.ff input:focus,.ff textarea:focus,.ff select:focus{border-color:var(--ro)}
+.ff textarea{min-height:72px;resize:vertical}
+.btsub{padding:11px 26px;background:var(--dp);color:white;border:none;border-radius:8px;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;font-weight:500;cursor:pointer;font-family:inherit}
+.btsub:hover{opacity:.85}
+.rlist{display:flex;flex-direction:column;gap:10px}
+.rc{background:var(--wh);border:1px solid var(--bd);border-radius:11px;padding:16px}
+.rh{display:flex;align-items:center;gap:9px;margin-bottom:7px}
+.rav{width:36px;height:36px;border-radius:50%;background:var(--ch);display:flex;align-items:center;justify-content:center;font-weight:600;color:var(--dp);font-size:12px}
+.rm strong{font-size:13px;font-weight:500}
+.rm p{font-size:10px;color:var(--mt)}
+.rs{color:var(--gd);font-size:12px;margin-left:auto}
+.rt{font-size:11.5px;line-height:1.7;color:var(--mt)}
+.rpt{display:inline-block;margin-top:7px;font-size:9px;padding:3px 9px;background:var(--ch);border-radius:7px;color:var(--dp);font-weight:500}
+.toast{background:var(--sg);color:white;padding:11px 18px;border-radius:9px;font-size:12px;font-weight:500;margin:0 20px 20px;display:none}
+.toast.on{display:block}
+</style>
+
+<div id="lwrap">
+  <div class="lcard">
+    <div class="logo">LUMINA</div>
+    <div class="logosub">Intelligent Skincare</div>
+    <h2>Welcome back, radiant one</h2>
+    <div class="ig"><label>Email</label><input type="email" placeholder="your@email.com"/></div>
+    <div class="ig"><label>Password</label><input type="password" placeholder="••••••••"/></div>
+    <button class="btnp" onclick="go()">Enter LUMINA</button>
+    <div class="lhint">New here? <a onclick="go()">Create your skin profile &rarr;</a></div>
+  </div>
+</div>
+
+<div id="app" class="hidden">
+  <div id="nav">
+    <div class="nl">L<b>U</b>MINA</div>
+    <div class="ntabs">
+      <button class="nt on" onclick="sp('home',this)">Home</button>
+      <button class="nt" onclick="sp('analysis',this)">Skin Analysis</button>
+      <button class="nt" onclick="sp('chat',this)">AI Advisor</button>
+      <button class="nt" onclick="sp('products',this)">Products</button>
+      <button class="nt" onclick="sp('reviews',this)">Reviews</button>
+    </div>
+    <div class="nuser"><span>Sofia M.</span><div class="av">SM</div></div>
+  </div>
+
+  <div id="p-home">
+    <div class="hero">
+      <h1>Your skin.<br><i>Decoded beautifully.</i></h1>
+      <p>AI-powered skincare wisdom, tailored to your unique complexion, concerns, and budget.</p>
+      <div class="hbtns">
+        <button class="bol" onclick="nv('analysis')">Analyse My Skin</button>
+        <button class="bg" onclick="nv('chat')">Talk to LUMINA AI</button>
+      </div>
+    </div>
+    <div class="fgrid">
+      <div class="fc"><div class="fi">&#128300;</div><h3>Deep Skin Analysis</h3><p>Answer a few questions and receive a personalised care roadmap unique to your skin.</p></div>
+      <div class="fc"><div class="fi">&#10024;</div><h3>AI Skin Advisor</h3><p>Chat with LUMINA — intelligent advice tailored to your concerns, budget, and skin type.</p></div>
+      <div class="fc"><div class="fi">&#128142;</div><h3>Curated Products</h3><p>Handpicked picks across all budgets — drugstore gems to luxury icons.</p></div>
+      <div class="fc"><div class="fi">&#127807;</div><h3>Community Reviews</h3><p>Real ratings from real skin types. See what worked before you invest.</p></div>
+    </div>
+  </div>
+
+  <div id="p-analysis" class="hidden">
+    <div class="sec">
+      <h2 class="stit">Skin Intelligence Analysis</h2>
+      <p class="ssub">Share your skin story — we'll craft your personalised blueprint</p>
+      <div class="quiz">
+        <div class="qg">
+          <div class="qf"><label>Skin Type</label><select id="qt"><option value="">Select</option><option>Oily</option><option>Dry</option><option>Combination</option><option>Normal</option><option>Sensitive</option><option>Acne-Prone</option></select></div>
+          <div class="qf"><label>Primary Concern</label><select id="qc"><option value="">Select</option><option>Acne &amp; Breakouts</option><option>Hyperpigmentation</option><option>Anti-Ageing</option><option>Dryness &amp; Dehydration</option><option>Oiliness &amp; Shine</option><option>Redness &amp; Sensitivity</option><option>Uneven Texture</option><option>Dark Circles</option></select></div>
+          <div class="qf"><label>Skin Tone</label><select id="qtn"><option value="">Select</option><option>Very Fair</option><option>Fair</option><option>Medium / Olive</option><option>Tan / Brown</option><option>Deep Brown</option><option>Very Deep</option></select></div>
+          <div class="qf"><label>Monthly Budget</label><select id="qb"><option value="">Select</option><option>Under &#8358;5,000</option><option>&#8358;5,000&#8211;&#8358;15,000</option><option>&#8358;15,000&#8211;&#8358;40,000</option><option>&#8358;40,000+</option></select></div>
+          <div class="qf"><label>Age Range</label><select id="qa"><option value="">Select</option><option>Under 18</option><option>18&#8211;25</option><option>26&#8211;35</option><option>36&#8211;45</option><option>46+</option></select></div>
+          <div class="qf"><label>Climate</label><select id="qcl"><option value="">Select</option><option>Hot &amp; Humid</option><option>Hot &amp; Dry</option><option>Temperate</option><option>Cold &amp; Dry</option><option>Urban / Polluted</option></select></div>
+          <div class="qf qfw"><label>Tell us more (optional)</label><textarea id="qd" placeholder="Describe your skin — frustrations, what has worked, allergies..."></textarea></div>
+        </div>
+        <button class="btna" onclick="runA()">Analyse My Skin &#10022;</button>
+        <div id="ares"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="p-chat" class="hidden">
+    <div class="sec"><h2 class="stit">AI Skin Advisor</h2><p class="ssub">Personalised advice — not one-size-fits-all</p></div>
+    <div class="cwrap">
+      <div class="cside">
+        <div class="slbl">Quick Topics</div>
+        <div class="qt" onclick="sq('oily-acne')"><strong>Oily Acne Routine</strong>Budget picks</div>
+        <div class="qt" onclick="sq('dry-sensitive')"><strong>Dry Sensitive Skin</strong>Calm &amp; hydrate</div>
+        <div class="qt" onclick="sq('dark-spots')"><strong>Dark Spots</strong>Melanin-safe actives</div>
+        <div class="qt" onclick="sq('anti-age')"><strong>Anti-Ageing 40+</strong>Target fine lines</div>
+        <div class="qt" onclick="sq('spf-dark')"><strong>SPF for Dark Skin</strong>No white cast</div>
+        <div class="qt" onclick="sq('teen-skin')"><strong>Teen Skin</strong>Hormonal breakouts</div>
+        <div class="qt" onclick="sq('barrier')"><strong>Damaged Barrier</strong>Repair &amp; restore</div>
+        <div class="qt" onclick="sq('combo')"><strong>Combination Skin</strong>Balance T-zone</div>
+      </div>
+      <div class="cmain">
+        <div class="msgs" id="msgs">
+          <div class="msg l">
+            <div class="mav l">L</div>
+            <div class="mb"><h4>Hello, I am your LUMINA Skin Advisor</h4>I am trained specifically for skin — not a generic assistant. Tell me your skin type, concerns, and budget, and I will give you advice that is truly yours.<br><br>What is your biggest skin challenge right now?</div>
+          </div>
+        </div>
+        <div class="cinp">
+          <textarea class="ctx" id="ci" placeholder="Describe your skin type, concern, budget..." rows="1" onkeydown="hk(event)" oninput="ar(this)"></textarea>
+          <button class="sb" onclick="sc()"><svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="p-products" class="hidden">
+    <div class="sec">
+      <h2 class="stit">Curated Collection</h2>
+      <p class="ssub">Vetted by skin type — budget essentials to luxury icons</p>
+      <div class="frow" id="frow">
+        <button class="fb on" onclick="fp('all',this)">All</button>
+        <button class="fb" onclick="fp('oily',this)">Oily</button>
+        <button class="fb" onclick="fp('dry',this)">Dry</button>
+        <button class="fb" onclick="fp('acne',this)">Acne-Prone</button>
+        <button class="fb" onclick="fp('spots',this)">Dark Spots</button>
+        <button class="fb" onclick="fp('sensitive',this)">Sensitive</button>
+        <button class="fb" onclick="fp('age',this)">Anti-Ageing</button>
+      </div>
+      <div class="pgrid" id="pgrid"></div>
+    </div>
+  </div>
+
+  <div id="p-reviews" class="hidden">
+    <div class="toast" id="toast">&#10003; Review published — thank you!</div>
+    <div class="sec">
+      <h2 class="stit">Community Voices</h2>
+      <p class="ssub">Honest reviews from real skin journeys</p>
+      <div class="rl">
+        <div class="rform">
+          <h3>Share Your Experience</h3>
+          <p>Your review helps someone with skin just like yours.</p>
+          <div class="stars" id="stars">
+            <span class="star" onclick="ss(1)">&#9733;</span><span class="star" onclick="ss(2)">&#9733;</span><span class="star" onclick="ss(3)">&#9733;</span><span class="star" onclick="ss(4)">&#9733;</span><span class="star" onclick="ss(5)">&#9733;</span>
+          </div>
+          <div class="ff"><label>Your Name</label><input type="text" id="rn" placeholder="e.g. Amara O."/></div>
+          <div class="ff"><label>Product Reviewed</label><select id="rp"><option>CeraVe Hydrating Cleanser</option><option>The Ordinary Niacinamide 10%</option><option>La Roche-Posay SPF 50+</option><option>Neutrogena Retinol Night Cream</option><option>Skinceuticals C E Ferulic</option><option>Paula's Choice BHA 2%</option><option>Cosrx Snail Mucin Essence</option></select></div>
+          <div class="ff"><label>Your Skin Type</label><select id="rst"><option>Oily</option><option>Dry</option><option>Combination</option><option>Sensitive</option><option>Acne-Prone</option><option>Normal</option></select></div>
+          <div class="ff"><label>Your Review</label><textarea id="rtxt" placeholder="What changed for your skin? Be specific — weeks of use, results..."></textarea></div>
+          <button class="btsub" onclick="sub()">Publish Review &#10022;</button>
+        </div>
+        <div class="rlist" id="rlist"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+var CR=0,CF='all',CH=[];
+
+var PRODS=[
+  {e:'&#129514;',brand:'CeraVe',name:'Hydrating Cleanser',desc:'Ceramides & hyaluronic acid. Non-stripping for dry, sensitive skin.',price:'&#8358;4,500',r:5,tags:['dry','sensitive']},
+  {e:'&#9879;',brand:'The Ordinary',name:'Niacinamide 10% + Zinc',desc:'Controls sebum, minimises pores, fades dark spots. Oily & acne staple.',price:'&#8358;6,000',r:5,tags:['oily','acne','spots']},
+  {e:'&#9728;',brand:'La Roche-Posay',name:'Anthelios SPF 50+',desc:'Lightweight broad-spectrum. No white cast. Ideal for humid climates.',price:'&#8358;18,000',r:5,tags:['oily','sensitive']},
+  {e:'&#127769;',brand:'Neutrogena',name:'Rapid Wrinkle Repair Retinol',desc:'Encapsulated retinol for gentler cell turnover. Targets fine lines.',price:'&#8358;12,000',r:4,tags:['age','dry']},
+  {e:'&#128142;',brand:'Skinceuticals',name:'C E Ferulic Vitamin C',desc:'Gold-standard antioxidant. Brightens, protects from pollution, boosts collagen.',price:'&#8358;95,000',r:5,tags:['age','spots']},
+  {e:'&#128302;',brand:"Paula's Choice",name:'BHA 2% Liquid Exfoliant',desc:'Gets inside pores. Transforms congested and blackhead-prone skin.',price:'&#8358;22,000',r:5,tags:['oily','acne']},
+  {e:'&#127802;',brand:'Tatcha',name:'The Dewy Skin Cream',desc:'Rich Japanese superfood moisturiser. Plumps dry skin beautifully.',price:'&#8358;68,000',r:4,tags:['dry','age']},
+  {e:'&#127855;',brand:'First Aid Beauty',name:'Ultra Repair Cream',desc:'Colloidal oatmeal for very dry, compromised skin. Soothes on contact.',price:'&#8358;15,000',r:5,tags:['dry','sensitive']},
+  {e:'&#127807;',brand:'Cosrx',name:'Snail Mucin 96% Essence',desc:'Repairs barrier, fades acne marks, hydrates combination skin.',price:'&#8358;9,500',r:4,tags:['acne','spots','dry']},
+  {e:'&#10024;',brand:'Good Molecules',name:'Discoloration Correcting Serum',desc:'Tranexamic acid + niacinamide. Targets dark spots on all skin tones.',price:'&#8358;7,000',r:4,tags:['spots','acne']},
+  {e:'&#127754;',brand:'Avene',name:'Tolerance Gentle Cleanser',desc:'No-rinse cleanser for reactive, rosacea-prone skin. Fragrance-free.',price:'&#8358;8,500',r:5,tags:['sensitive']},
+  {e:'&#128300;',brand:'Medik8',name:'Crystal Retinal 6',desc:'Retinaldehyde — more potent than retinol, less irritating. Serious anti-ageing.',price:'&#8358;45,000',r:5,tags:['age']},
+];
+
+var REVS=[
+  {name:'Amara O.',type:'Oily / Acne-Prone',prod:'The Ordinary Niacinamide 10%',r:5,txt:'6 weeks in and my shine is controlled by midday. Dark spots from old pimples have faded noticeably. A miracle at this price.'},
+  {name:'Ngozi T.',type:'Dry / Sensitive',prod:'CeraVe Hydrating Cleanser',r:5,txt:'My skin used to feel tight after every cleanser. This leaves it soft and dewy. No reaction — and I have very reactive skin.'},
+  {name:'Kehinde F.',type:'Combination',prod:"Paula's Choice BHA 2%",r:5,txt:'Blackheads on my nose dramatically reduced after 3 weeks. Texture is smoother and my foundation sits beautifully.'},
+  {name:'Zara M.',type:'Deep Brown / Hyperpigmentation',prod:'Good Molecules Discoloration Correcting Serum',r:4,txt:'Finding something for deep brown skin without irritation was hard. Real results showing after 8 weeks of consistent use.'},
+  {name:'Temi A.',type:'Sensitive',prod:'Avene Tolerance Gentle Cleanser',r:5,txt:'I have rosacea and this is the only cleanser that has never triggered a flare. Gentle, effective, and my skin barrier feels intact.'},
+];
+
+var AI_DB={
+  'oily-acne':{
+    score:68,label:'Oily Acne-Prone',
+    assess:'Your skin is overproducing sebum, likely triggering follicular blockages that feed <i>C. acnes</i> bacteria. The good news: this is one of the most treatable skin types when you use the right actives.',
+    issues:['Excess sebum production leading to midday shine','Comedones (blackheads/whiteheads) from clogged pores','Inflammatory papules and pustules from bacterial activity','Post-inflammatory hyperpigmentation after spots heal'],
+    heroes:[
+      {i:'Niacinamide 10%',w:'Regulates sebum, shrinks pore appearance, fades PIH — your MVP ingredient.'},
+      {i:'Salicylic Acid (BHA) 0.5–2%',w:'Oil-soluble, penetrates pores to dissolve debris. Use 2–3x weekly.'},
+      {i:'Benzoyl Peroxide 2.5%',w:'Kills acne bacteria directly. Start low to avoid irritation and dryness.'},
+      {i:'Zinc',w:'Anti-inflammatory, regulates oil glands. Look for zinc in serums or supplements.'},
+    ],
+    am:'Gentle foaming cleanser (e.g. CeraVe Foaming &#8358;4,500) → Niacinamide serum → Oil-free moisturiser → SPF 50 (non-comedogenic, &#8358;6,000–&#8358;18,000)',
+    pm:'Double cleanse on heavy days → BHA exfoliant 3x weekly → Benzoyl peroxide spot treat → Light gel moisturiser',
+    avoid:'Heavy oils (coconut, mineral oil) that congest pores. Skipping SPF — UV worsens PIH dramatically.',
+    budget:'Under &#8358;15,000 you can build a complete routine: The Ordinary Niacinamide (&#8358;6,000) + CeraVe cleanser (&#8358;4,500) + a drugstore SPF = powerful results.',
+  },
+  'dry-sensitive':{
+    score:61,label:'Dry & Sensitive',
+    assess:'Your skin barrier is compromised — transepidermal water loss is high, leaving your skin reactive to almost everything. The priority is not actives, it is restoring lipids and reducing inflammation first.',
+    issues:['Impaired skin barrier allowing irritants and allergens in','Transepidermal water loss causing tightness and flaking','Heightened nerve sensitivity leading to stinging and redness','Risk of perioral or periorbital dermatitis from overuse of products'],
+    heroes:[
+      {i:'Ceramides',w:'Restore the lipid matrix of your barrier. Non-negotiable for your skin type.'},
+      {i:'Hyaluronic Acid',w:'Draws moisture into skin. Use on damp skin for maximum effect.'},
+      {i:'Squalane',w:'Lightweight, non-comedogenic oil that mimics skin\'s own sebum. Zero irritation risk.'},
+      {i:'Colloidal Oatmeal',w:'Clinically proven to soothe sensitised, inflamed skin instantly.'},
+    ],
+    am:'Cream cleanser → Hyaluronic acid serum (apply damp) → Ceramide moisturiser → Mineral SPF (less irritating than chemical filters)',
+    pm:'Gentle cream cleanser → Squalane facial oil → Rich ceramide cream (seal everything in)',
+    avoid:'Fragrance, alcohol denat, essential oils, strong acids (AHAs, retinol) until your barrier is restored. Introduce actives only after 6–8 weeks of barrier repair.',
+    budget:'CeraVe range (&#8358;4,500–&#8358;8,000) is built for your skin type. First Aid Beauty Ultra Repair Cream (&#8358;15,000) for intense repair nights.',
+  },
+  'dark-spots':{
+    score:72,label:'Hyperpigmentation',
+    assess:'Melanin-rich skin produces more eumelanin and has larger, more active melanocytes — meaning PIH and sun-induced spots respond more intensely and take longer to fade. Consistent, gentle brightening is the strategy.',
+    issues:['Post-inflammatory hyperpigmentation from acne or trauma','UV-induced melanin clustering (sun spots / melasma)','Risk of worsening with harsh actives (retinol purging, acid burns on deep tones)','Uneven skin tone masking natural radiance'],
+    heroes:[
+      {i:'Tranexamic Acid',w:'Safest brightener for deep skin tones. Blocks melanin transfer without risk of ochronosis.'},
+      {i:'Niacinamide 5–10%',w:'Inhibits melanosome transfer. Also anti-inflammatory, which reduces PIH formation.'},
+      {i:'Alpha Arbutin',w:'Gentle tyrosinase inhibitor. Works steadily without the irritation risk of hydroquinone.'},
+      {i:'Vitamin C (L-ascorbic acid or ascorbyl glucoside)',w:'Antioxidant that interrupts melanin synthesis. Pair with SPF for maximum effect.'},
+    ],
+    am:'Gentle cleanser → Vitamin C serum → Niacinamide layer → SPF 50+ (critical — without it, brightening actives are 80% less effective)',
+    pm:'Cleanser → Tranexamic acid or alpha arbutin serum → Moisturiser → 2x weekly: low-dose AHA (lactic acid 5%) for surface turnover',
+    avoid:'High-dose hydroquinone long term (risk of ochronosis on deep tones), retinol as a first active (causes purging that worsens PIH). Do not skip SPF — ever.',
+    budget:'The Ordinary Alpha Arbutin (&#8358;4,000) + Good Molecules Discoloration Serum (&#8358;7,000) is a powerful, affordable duo.',
+  },
+  'anti-age':{
+    score:75,label:'Anti-Ageing 40+',
+    assess:'After 40, collagen production drops ~1% per year, ceramide levels decline, and cell turnover slows to 45–60 days (vs 28 at 20). This means dullness, texture changes, and loss of elasticity — all addressable with the right ingredients.',
+    issues:['Decreased collagen and elastin causing sagging and fine lines','Slower cell turnover resulting in dullness and rough texture','Reduced ceramide production weakening the moisture barrier','Volume loss in cheeks and under-eye area deepening shadow'],
+    heroes:[
+      {i:'Retinoids (Retinol 0.5% → Retinaldehyde → Tretinoin)',w:'Gold standard for collagen stimulation and cell turnover. Non-negotiable at 40+.'},
+      {i:'Peptides (Argireline, Matrixyl 3000)',w:'Signal skin to produce collagen. Gentler alternative or complement to retinoids.'},
+      {i:'Vitamin C 15–20%',w:'Antioxidant defence + direct collagen synthesis stimulation. Use AM.'},
+      {i:'AHA (Glycolic or Lactic Acid)',w:'Resurfaces skin, improves texture and allows actives to penetrate better.'},
+    ],
+    am:'Gentle cleanser → Vitamin C serum → Peptide moisturiser → SPF 50 (UV is the #1 cause of visible ageing)',
+    pm:'Oil cleanser + gentle second cleanse → Retinol (start 2x weekly, build up) → Rich barrier cream → Facial oil to seal',
+    avoid:'Skipping sunscreen (undoes all anti-ageing effort). Introducing retinol every night immediately — start slow to avoid retinoic acid dermatitis.',
+    budget:'Neutrogena Retinol (&#8358;12,000) for entry. Medik8 Crystal Retinal 6 (&#8358;45,000) for advanced results. Skinceuticals C E Ferulic (&#8358;95,000) is the pinnacle Vitamin C.',
+  },
+  'spf-dark':{
+    score:80,label:'SPF for Melanin-Rich Skin',
+    assess:'The myth that dark skin does not need SPF is actively harmful. Melanin offers SPF 13 at most — far below the SPF 30 minimum recommended. What dark skin needs is SPF formulated to be invisible.',
+    issues:['White cast from zinc oxide and titanium dioxide in physical SPFs','Pilling under makeup when SPF texture is too heavy','Insufficient UV protection worsening hyperpigmentation and melasma','Lack of options formulated for oilier skin types without cakiness'],
+    heroes:[
+      {i:'Chemical SPF filters (Tinosorb M, Mexoryl)',w:'No white cast. Absorb UV rather than reflect it. Best for dark skin tones.'},
+      {i:'Tinted mineral SPF',w:'Iron oxides in tinted formulas protect against visible light (major cause of PIH in deep tones).'},
+      {i:'Fluid/gel textures',w:'Absorb quickly without heaviness — essential in humid Nigerian climate.'},
+      {i:'Niacinamide-infused SPFs',w:'Double duty: protect and brighten simultaneously.'},
+    ],
+    am:'Cleanser → Lightweight serum → SPF 50 PA++++ (fluid formula) → Wait 3 min, then makeup if desired',
+    pm:'Double cleanse to remove SPF thoroughly → Brightening serum → Moisturiser',
+    avoid:'White-cast physical SPFs with >15% zinc oxide. Skipping SPF on cloudy or indoor days (UVA penetrates glass). Applying too little — you need a full teaspoon for face + neck.',
+    budget:'Altruist SPF 50 (&#8358;3,000–&#8358;5,000) — remarkable value, no white cast. La Roche-Posay Anthelios Fluid (&#8358;18,000) — the gold standard.',
+  },
+  'teen-skin':{
+    score:65,label:'Teen / Hormonal Acne',
+    assess:'Androgen surges in your teens trigger sebaceous glands to overproduce oil — this is biological, not a hygiene issue. The goal is to manage sebum and bacteria without over-stripping, which paradoxically worsens breakouts.',
+    issues:['Androgen-driven sebum overproduction clogging follicles','Inflammatory acne on forehead, chin, and jawline (hormonal pattern)','Over-washing and harsh products stripping barrier and worsening oil','Picking leading to PIH and potential scarring'],
+    heroes:[
+      {i:'Salicylic Acid 0.5–2%',w:'Best entry active for teen acne. Exfoliates inside pores, reduces inflammation.'},
+      {i:'Niacinamide 5%',w:'Regulates oil, calms redness. Gentle enough for daily use.'},
+      {i:'Benzoyl Peroxide 2.5%',w:'Target spot treatment only — full-face use causes dryness and irritation.'},
+      {i:'Oil-free gel moisturiser',w:'Essential — skipping moisturiser makes skin produce MORE oil to compensate.'},
+    ],
+    am:'Gentle gel cleanser (once daily AM) → Niacinamide 5% serum → Oil-free gel moisturiser → SPF 30 (non-comedogenic)',
+    pm:'Gentle gel cleanser → Salicylic acid (3x weekly) OR niacinamide (other nights) → Gel moisturiser → Spot treat with BPO 2.5%',
+    avoid:'Scrubbing your face aggressively. Using coconut oil or heavy creams. Washing your face more than twice daily. Picking — this causes scarring.',
+    budget:'The Ordinary Niacinamide (&#8358;6,000) + CeraVe Foaming Cleanser (&#8358;4,500) + any drugstore oil-free SPF = a complete, powerful routine under &#8358;15,000.',
+  },
+  'barrier':{
+    score:55,label:'Damaged Skin Barrier',
+    assess:'Your barrier — the stratum corneum — is compromised. This means your skin cannot hold water in or keep irritants out. Everything will sting, tingle, and react until you repair this foundation first. No actives until you heal.',
+    issues:['High transepidermal water loss (TEWL) causing tightness and dehydration','Heightened reactivity to products that previously caused no issue','Micro-tears in the lipid matrix allowing allergens and bacteria access','Potential mast cell activation causing flushing and stinging'],
+    heroes:[
+      {i:'Ceramides (1, 3, 6-II)',w:'The building blocks of your lipid barrier. Replenish what is depleted.'},
+      {i:'Cholesterol',w:'Works synergistically with ceramides. Often overlooked but critical for barrier repair.'},
+      {i:'Panthenol (Vitamin B5)',w:'Accelerates barrier repair, soothes inflammation, pulls moisture in.'},
+      {i:'Glycerin',w:'Humectant that holds water in the skin without any irritation risk.'},
+    ],
+    am:'Lukewarm water rinse only (no cleanser AM) → Centella or panthenol serum → Ceramide moisturiser → Physical mineral SPF (gentler on reactive skin)',
+    pm:'Gentle milk or cream cleanser → Ceramide + cholesterol repair cream → Squalane oil to seal (occlusive layer is critical)',
+    avoid:'All acids, retinoids, vitamin C, fragrance, alcohol, and essential oils until your barrier is fully restored (minimum 4–8 weeks). Even "gentle" exfoliation is too much right now.',
+    budget:'CeraVe Moisturising Cream (&#8358;6,500) is formulated specifically for barrier repair. Vaseline or pure shea as an occlusive layer overnight costs almost nothing and works powerfully.',
+  },
+  'combo':{
+    score:71,label:'Combination Skin',
+    assess:'Your T-zone (forehead, nose, chin) is producing excess sebum while your cheeks are normal to dry. The key is to stop treating your face as one skin type — zone-based application is the game-changer here.',
+    issues:['Sebum overproduction in T-zone causing midday shine and enlarged pores','Dry or normal cheeks that become tight if you use oily-skin products on them','Difficulty finding one moisturiser that suits the whole face','Breakouts confined to forehead and nose while cheeks remain clear'],
+    heroes:[
+      {i:'Niacinamide 5–10%',w:'Balances sebum in the T-zone without stripping drier areas. Apply all over.'},
+      {i:'Hyaluronic Acid',w:'Hydrates without adding oil — perfect for both zones.'},
+      {i:'BHA (Salicylic Acid)',w:'Use only on oily zones (nose, forehead) to keep pores clear.'},
+      {i:'Lightweight gel moisturiser',w:'Hydrates the cheeks without clogging the T-zone.'},
+    ],
+    am:'Gentle gel-cream cleanser → Niacinamide serum (all over) → Lightweight gel moisturiser → SPF 50',
+    pm:'Gel cleanser → BHA on T-zone only (3x weekly) → Gel moisturiser or light cream. Optional: richer cream on cheeks only if they feel dry.',
+    avoid:'Heavy cream moisturisers all over (will congest T-zone). Skipping moisturiser on oily areas — it increases sebum production. Harsh toners with alcohol.',
+    budget:'The Ordinary Niacinamide (&#8358;6,000) + a gentle cleanser (&#8358;4,500) + SPF covers 80% of your routine needs affordably.',
+  },
+};
+
+var CHAT_RESPONSES={
+  'oily-acne':"<h4>Oily Acne-Prone Skin</h4>This is one of the most treatable skin types when you use the right actives consistently. Here is your personalised plan:<br><br><strong>Your Hero Ingredients:</strong><ul><li><strong>Niacinamide 10%</strong> — regulates sebum and fades post-acne marks (The Ordinary, &#8358;6,000)</li><li><strong>Salicylic Acid 2% BHA</strong> — oil-soluble, penetrates pores to clear congestion 3x weekly</li><li><strong>Benzoyl Peroxide 2.5%</strong> — spot treat only to kill acne bacteria without over-drying</li></ul><strong>Your Routine:</strong><br>AM: Gel cleanser &#8594; Niacinamide serum &#8594; Oil-free moisturiser &#8594; SPF 50<br>PM: Double cleanse &#8594; BHA (3x/week) &#8594; BPO spot treat &#8594; Light gel moisturiser<br><br><strong>LUMINA Insight:</strong> Most people with oily skin skip moisturiser — this is the biggest mistake. Dehydrated skin overproduces oil to compensate. A lightweight gel moisturiser actually reduces shine.<br><br>What is your monthly budget? I can get more specific with product names.",
+  'dry-sensitive':"<h4>Dry & Sensitive Skin — Barrier First</h4>Your skin is telling you its barrier is compromised. Before any actives, you need to restore it.<br><br><strong>Your Hero Ingredients:</strong><ul><li><strong>Ceramides</strong> — rebuild your lipid barrier. CeraVe is formulated around these (&#8358;4,500–&#8358;8,500)</li><li><strong>Hyaluronic Acid</strong> — apply on damp skin for up to 1000x its weight in moisture</li><li><strong>Squalane</strong> — featherlight oil, mimics your skin's own sebum, zero irritation risk</li><li><strong>Colloidal Oatmeal</strong> — clinically proven to calm reactive, inflamed skin</li></ul><strong>Your Routine:</strong><br>AM: Cream cleanser &#8594; HA serum (on damp skin) &#8594; Ceramide moisturiser &#8594; Mineral SPF<br>PM: Gentle cream cleanser &#8594; Squalane &#8594; Rich ceramide cream<br><br><strong>LUMINA Insight:</strong> Avoid fragrance — even 'natural' fragrance like lavender or rose. On sensitised skin, fragrance molecules trigger an immune response that accelerates barrier breakdown over time.",
+  'dark-spots':"<h4>Hyperpigmentation on Melanin-Rich Skin</h4>This is my specialist area. Melanin-rich skin requires a gentler, more targeted approach than generic brightening advice.<br><br><strong>Your Safest Brightening Actives:</strong><ul><li><strong>Tranexamic Acid</strong> — the gold standard for deep tones, blocks melanin transfer without ochronosis risk</li><li><strong>Alpha Arbutin 2%</strong> — gentle tyrosinase inhibitor, safe for all tones long-term</li><li><strong>Niacinamide 10%</strong> — inhibits melanosome transfer AND reduces inflammation that triggers PIH</li><li><strong>Vitamin C (as ascorbyl glucoside)</strong> — more stable form, less irritating on reactive skin</li></ul><strong>Non-negotiable:</strong> SPF 50 every morning. Without it, brightening actives are 80% less effective — UV re-stimulates melanin production daily.<br><br><strong>LUMINA Insight:</strong> Avoid high-dose hydroquinone long term. On very deep skin tones, prolonged use can cause ochronosis (blue-black discolouration) that is very difficult to reverse.",
+  'anti-age':"<h4>Anti-Ageing for 40+ Skin</h4>After 40, collagen drops ~1% per year and cell turnover slows to 45–60 days. Here is what actually works:<br><br><strong>Your Power Ingredients:</strong><ul><li><strong>Retinoids</strong> — the most evidence-backed anti-ageing active. Start with retinol 0.5%, build to retinaldehyde, then consider prescription tretinoin</li><li><strong>Vitamin C 15–20%</strong> — directly stimulates collagen synthesis AND antioxidant defence. Use every morning</li><li><strong>Peptides (Matrixyl 3000, Argireline)</strong> — signal skin to produce collagen. Pair with retinoids for synergistic effect</li><li><strong>AHA (Glycolic or Lactic Acid)</strong> — resurfaces, improves texture, boosts active absorption</li></ul><strong>Key Routine:</strong><br>AM: Gentle cleanser &#8594; Vitamin C serum &#8594; Peptide moisturiser &#8594; SPF 50<br>PM: Double cleanse &#8594; Retinol (2x/week, build slowly) &#8594; Rich barrier cream &#8594; Facial oil<br><br><strong>LUMINA Insight:</strong> SPF is your most powerful anti-ageing product. UV damage causes ~80% of visible skin ageing. No serum undoes daily unprotected sun exposure.",
+  'spf-dark':"<h4>SPF for Deep / Dark Skin Tones</h4>The myth that dark skin does not need sunscreen is one of the most damaging in skincare. Melanin provides only about SPF 13 — far below the minimum SPF 30 recommended.<br><br><strong>What to Look For:</strong><ul><li><strong>Chemical filters</strong> (Tinosorb M, Mexoryl SX, Avobenzone) — absorb UV, no white cast</li><li><strong>Tinted mineral SPF</strong> — iron oxides in tinted formulas protect against visible light, a major trigger of PIH on dark tones</li><li><strong>Fluid or gel texture</strong> — absorbs clean in humid climates like Lagos</li></ul><strong>Top Picks:</strong><ul><li>Altruist Fluid SPF 50 — &#8358;3,000–&#8358;5,000, no white cast, remarkable value</li><li>La Roche-Posay Anthelios Fluid SPF 50+ — &#8358;18,000, the benchmark formula</li><li>Black Girl Sunscreen — specifically formulated for melanin-rich skin</li></ul><strong>LUMINA Insight:</strong> Apply a full teaspoon of SPF for face and neck. Most people use 25–50% of the correct amount, which means their effective protection is much lower than the label claims.",
+  'teen-skin':"<h4>Teen & Hormonal Acne</h4>This is biological, not a hygiene issue. Androgen surges make your sebaceous glands overactive — and no amount of washing will stop that. Here is how to work with your skin:<br><br><strong>Your Gentle Starting Actives:</strong><ul><li><strong>Niacinamide 5%</strong> — regulates oil, calms redness, safe for daily use. Start here.</li><li><strong>Salicylic Acid 0.5–2%</strong> — clears inside pores, reduces inflammation. Use 3x weekly</li><li><strong>BPO 2.5% spot treatment</strong> — use only on active spots, not all over</li></ul><strong>Your Routine:</strong><br>AM: Gentle gel cleanser (once only) &#8594; Niacinamide &#8594; Oil-free gel moisturiser &#8594; SPF 30<br>PM: Gentle gel cleanser &#8594; Salicylic acid (3x/week) &#8594; Gel moisturiser &#8594; BPO on spots<br><br><strong>LUMINA Insight:</strong> Do NOT skip moisturiser because your skin is oily. Dehydrated skin produces even more oil as compensation — it is one of the most common mistakes that worsens teen acne.",
+  'barrier':"<h4>Damaged Skin Barrier — Repair Protocol</h4>When everything stings and your skin reacts to products it used to tolerate, your barrier is broken. The protocol is simple: strip everything back and rebuild.<br><br><strong>Barrier Repair Heroes:</strong><ul><li><strong>Ceramides 1, 3, 6-II</strong> — the lipid building blocks your barrier is missing</li><li><strong>Panthenol (B5)</strong> — accelerates barrier repair and reduces inflammation</li><li><strong>Glycerin</strong> — zero-irritation humectant to hold moisture in</li><li><strong>Vaseline / Petrolatum</strong> — the most effective occlusive barrier repair ingredient, backed by 100+ years of clinical data</li></ul><strong>4–8 Week Repair Routine:</strong><br>AM: Lukewarm water rinse only &#8594; Panthenol serum &#8594; Ceramide cream &#8594; Mineral SPF<br>PM: Milk or oil cleanser &#8594; Ceramide cream &#8594; Thin layer of Vaseline to seal<br><br><strong>LUMINA Insight:</strong> No actives until fully healed — not even 'gentle' vitamin C or low-dose AHAs. Your barrier cannot distinguish between a harsh acid and a mild one right now. Patience is the active ingredient.",
+  'combo':"<h4>Combination Skin — Zone-Based Strategy</h4>The key mistake most people with combination skin make is treating the face as one skin type. Zone-based application changes everything.<br><br><strong>Your Balancing Ingredients:</strong><ul><li><strong>Niacinamide 5–10%</strong> — balances sebum in T-zone without drying cheeks</li><li><strong>Hyaluronic Acid</strong> — hydrates all zones without adding oil</li><li><strong>BHA (Salicylic Acid)</strong> — apply only to nose and forehead to keep pores clear</li><li><strong>Lightweight gel moisturiser</strong> — hydrates without congesting oily areas</li></ul><strong>Zone-Based Routine:</strong><br>AM: Gel-cream cleanser &#8594; Niacinamide (all over) &#8594; Light gel moisturiser &#8594; SPF 50<br>PM: Gel cleanser &#8594; BHA on T-zone only (3x/week) &#8594; Gel moisturiser all over, richer cream on dry cheeks only<br><br><strong>LUMINA Insight:</strong> Use two different moisturisers — a gel for the T-zone and a richer cream for the cheeks. It sounds fussy but it takes 20 seconds and solves the central problem of combination skin instantly.",
+};
+
+var KEYWORD_MAP=[
+  {keys:['oily','acne','breakout','pimple','spot','sebum','shine','clogged','pore'],resp:'oily-acne'},
+  {keys:['dry','dehydrat','tight','flak','peel','sensitiv','sting','react','eczema','rosacea'],resp:'dry-sensitive'},
+  {keys:['dark spot','hyperpigment','pigment','melasma','uneven','brown spot','mark','tone','melanin'],resp:'dark-spots'},
+  {keys:['age','ageing','aging','wrinkle','fine line','sag','firm','collagen','elastin','mature'],resp:'anti-age'},
+  {keys:['spf','sunscreen','sunblock','sun protection','white cast','mineral sunscreen'],resp:'spf-dark'},
+  {keys:['teen','teenage','hormonal','puberty','young','student','school'],resp:'teen-skin'},
+  {keys:['barrier','compromis','everything stings','reacting','purge','stripped','damaged barrier'],resp:'barrier'},
+  {keys:['combination','combo','t-zone','t zone','oily nose','oily forehead'],resp:'combo'},
+];
+
+function matchKey(msg){
+  var m=msg.toLowerCase();
+  for(var i=0;i<KEYWORD_MAP.length;i++){
+    var k=KEYWORD_MAP[i];
+    for(var j=0;j<k.keys.length;j++){
+      if(m.indexOf(k.keys[j])>-1) return k.resp;
+    }
+  }
+  return null;
+}
+
+function getReply(msg){
+  var key=matchKey(msg);
+  if(key) return CHAT_RESPONSES[key];
+  var lower=msg.toLowerCase();
+  if(lower.indexOf('hello')>-1||lower.indexOf('hi')>-1||lower.indexOf('hey')>-1)
+    return "Hello! I am LUMINA, your personalised skin advisor. To give you the most accurate advice, tell me: <strong>What is your skin type?</strong> (oily, dry, combination, sensitive, acne-prone) and <strong>what is your main concern?</strong> I am here to help you build a routine that truly works for your skin.";
+  if(lower.indexOf('product')>-1||lower.indexOf('recommend')>-1||lower.indexOf('buy')>-1||lower.indexOf('brand')>-1)
+    return "I would love to recommend specific products! To get this right, I need to know: <br><br>1. <strong>What is your skin type?</strong> (oily, dry, combination, sensitive, acne-prone)<br>2. <strong>What is your primary concern?</strong> (acne, dark spots, anti-ageing, sensitivity, etc.)<br>3. <strong>What is your monthly budget?</strong><br><br>With these three pieces of information, I can give you a curated list that makes sense for your skin — not a generic list.";
+  if(lower.indexOf('budget')>-1||lower.indexOf('cheap')>-1||lower.indexOf('afford')>-1||lower.indexOf('naira')>-1)
+    return "Great question on budget! Effective skincare does not have to be expensive. Here are my LUMINA picks by budget:<br><br><strong>Under &#8358;10,000:</strong> The Ordinary Niacinamide (&#8358;6,000) + CeraVe Cleanser (&#8358;4,500) + drugstore SPF = complete routine<br><br><strong>&#8358;10,000–&#8358;30,000:</strong> Add Paula's Choice BHA (&#8358;22,000) or Neutrogena Retinol (&#8358;12,000) for targeted results<br><br><strong>&#8358;30,000+:</strong> Medik8 Crystal Retinal (&#8358;45,000), Skinceuticals C E Ferulic (&#8358;95,000) — investment pieces with unmatched clinical evidence<br><br>What is your skin type? I can build a specific routine at your exact budget.";
+  if(lower.indexOf('ingredient')>-1||lower.indexOf('vitamin c')>-1||lower.indexOf('retinol')>-1||lower.indexOf('niacinamide')>-1||lower.indexOf('aha')>-1||lower.indexOf('bha')>-1)
+    return "Great — you are thinking about actives. Here is a quick LUMINA compatibility guide:<br><br><strong>Safe to combine daily:</strong><br>&#8594; Niacinamide + anything (it plays well with all)<br>&#8594; Hyaluronic Acid + any serum<br>&#8594; Peptides + Vitamin C (AM)<br><br><strong>Use on alternate evenings:</strong><br>&#8594; Retinol + AHA/BHA (too much turnover at once damages barrier)<br>&#8594; Vitamin C (AM) + Retinol (PM) — great pairing<br><br><strong>Never combine:</strong><br>&#8594; AHA/BHA + Retinol same session (over-exfoliation)<br>&#8594; Vitamin C + Benzoyl Peroxide (oxidise and cancel each other)<br><br>What specific active are you trying to introduce? I can give you a precise protocol.";
+  return "That is a great question! To give you truly personalised advice — not generic tips — could you share:<br><br>&#8226; <strong>Your skin type</strong> (oily, dry, combination, sensitive, acne-prone)<br>&#8226; <strong>Your main concern</strong> (acne, dark spots, anti-ageing, redness, etc.)<br>&#8226; <strong>Your skin tone</strong> (helps with ingredient safety recommendations)<br>&#8226; <strong>Your monthly budget</strong><br><br>LUMINA adapts entirely to your profile — you will not get a one-size-fits-all answer here.";
+}
+
+function go(){
+  document.getElementById('lwrap').classList.add('hidden');
+  document.getElementById('app').classList.remove('hidden');
+  renderProds();renderRevs();
+}
+function sp(id,btn){
+  ['home','analysis','chat','products','reviews'].forEach(function(p){
+    var el=document.getElementById('p-'+p);
+    if(el) el.classList.toggle('hidden',p!==id);
+  });
+  document.querySelectorAll('.nt').forEach(function(t){t.classList.remove('on');});
+  if(btn) btn.classList.add('on');
+}
+function nv(id){
+  var map={home:0,analysis:1,chat:2,products:3,reviews:4};
+  sp(id,document.querySelectorAll('.nt')[map[id]]);
+}
+
+function runA(){
+  var type=document.getElementById('qt').value;
+  var concern=document.getElementById('qc').value;
+  var tone=document.getElementById('qtn').value;
+  var budget=document.getElementById('qb').value;
+  var age=document.getElementById('qa').value;
+  if(!type||!concern){alert('Please select your skin type and primary concern.');return;}
+  var box=document.getElementById('ares');
+  box.className='on';
+  box.innerHTML='<div style="text-align:center;padding:18px"><div class="dots"><span></span><span></span><span></span></div><p style="margin-top:8px;font-size:11px;color:var(--mt)">Analysing your skin profile...</p></div>';
+
+  var keyMap={'Acne & Breakouts':'oily-acne','Oiliness & Shine':'oily-acne','Hyperpigmentation':'dark-spots','Anti-Ageing':'anti-age','Dryness & Dehydration':'dry-sensitive','Redness & Sensitivity':'dry-sensitive','Uneven Texture':'combo','Dark Circles':'dark-spots'};
+  var typeMap={'Oily':'oily-acne','Acne-Prone':'oily-acne','Dry':'dry-sensitive','Sensitive':'dry-sensitive','Combination':'combo','Normal':'combo'};
+  var key=keyMap[concern]||typeMap[type]||'combo';
+  var d=AI_DB[key];
+
+  setTimeout(function(){
+    var heroHTML=d.heroes.map(function(h){return '<li><strong>'+h.i+'</strong> — '+h.w+'</li>';}).join('');
+    var issueHTML=d.issues.map(function(x){return '<li>'+x+'</li>';}).join('');
+    box.innerHTML='<div class="srow"><div class="sci">'+d.score+'<small>/100</small></div><div class="sih"><h3>Your LUMINA Skin Report</h3><p>'+type+' &middot; '+concern+(tone?' &middot; '+tone:'')+(age?' &middot; '+age:'')+'</p></div></div>'
+      +'<div class="tags"><span class="tag">'+type+'</span><span class="tag">'+concern+'</span>'+(budget?'<span class="tag">'+budget+'</span>':'')+(tone?'<span class="tag">'+tone+'</span>':'')+'</div>'
+      +'<div class="rb">'
+      +'<strong>Skin Assessment</strong><br>'+d.assess+'<br><br>'
+      +'<strong>Key Issues for Your Profile</strong><ul>'+issueHTML+'</ul>'
+      +'<strong>Your Hero Ingredients</strong><ul>'+heroHTML+'</ul>'
+      +'<strong>Morning Routine</strong><br>'+d.am+'<br><br>'
+      +'<strong>Evening Routine</strong><br>'+d.pm+'<br><br>'
+      +'<strong>What to Avoid</strong><br>'+d.avoid+'<br><br>'
+      +'<strong>Budget Note</strong><br>'+d.budget
+      +'</div>';
+  },900);
+}
+
+function ar(el){el.style.height='auto';el.style.height=Math.min(el.scrollHeight,90)+'px';}
+function hk(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sc();}}
+function sq(key){
+  nv('chat');
+  var labels={
+    'oily-acne':'I have oily acne-prone skin.',
+    'dry-sensitive':'I have dry sensitive skin with redness.',
+    'dark-spots':'I have dark spots and hyperpigmentation.',
+    'anti-age':'I am 42 and want to target fine lines and ageing.',
+    'spf-dark':'What SPF works for dark skin without white cast?',
+    'teen-skin':'I am a teenager with hormonal breakouts.',
+    'barrier':'My skin barrier is damaged — everything stings.',
+    'combo':'I have combination skin with an oily T-zone.',
+  };
+  setTimeout(function(){
+    document.getElementById('ci').value=labels[key]||'';
+    sc();
+  },100);
+}
+
+function sc(){
+  var inp=document.getElementById('ci');
+  var msg=inp.value.trim();
+  if(!msg)return;
+  inp.value='';inp.style.height='auto';
+  addMsg('u',msg);
+  var typing=addTyping();
+  setTimeout(function(){
+    typing.remove();
+    addMsg('l',getReply(msg));
+  },700+Math.random()*600);
+}
+function addMsg(role,html){
+  var el=document.createElement('div');
+  el.className='msg '+role;
+  el.innerHTML='<div class="mav '+role+'">'+(role==='l'?'L':'SM')+'</div><div class="mb">'+html+'</div>';
+  var m=document.getElementById('msgs');
+  m.appendChild(el);m.scrollTop=m.scrollHeight;
+  return el;
+}
+function addTyping(){
+  var el=document.createElement('div');
+  el.className='msg l';
+  el.innerHTML='<div class="mav l">L</div><div class="mb"><div class="dots"><span></span><span></span><span></span></div></div>';
+  var m=document.getElementById('msgs');
+  m.appendChild(el);m.scrollTop=m.scrollHeight;
+  return el;
+}
+
+function renderProds(){
+  var g=document.getElementById('pgrid');
+  var list=CF==='all'?PRODS:PRODS.filter(function(p){return p.tags.indexOf(CF)>-1;});
+  g.innerHTML=list.map(function(p){
+    return '<div class="pc"><div class="pi">'+p.e+'</div><div class="pinfo"><div class="pb">'+p.brand+'</div><div class="pn">'+p.name+'</div><div class="pd">'+p.desc+'</div><div class="sbgs">'+p.tags.map(function(t){return '<span class="sbg">'+t+'</span>';}).join('')+'</div><div class="pft"><div class="pp">'+p.price+'</div><div class="ps">'+('&#9733;'.repeat(p.r))+('&#9734;'.repeat(5-p.r))+'</div></div></div></div>';
+  }).join('');
+}
+function fp(tag,btn){
+  CF=tag;
+  document.querySelectorAll('.fb').forEach(function(b){b.classList.remove('on');});
+  btn.classList.add('on');
+  renderProds();
+}
+
+function ss(n){
+  CR=n;
+  document.querySelectorAll('.star').forEach(function(s,i){s.classList.toggle('lit',i<n);});
+}
+function renderRevs(){
+  document.getElementById('rlist').innerHTML=REVS.slice().reverse().map(function(r){
+    return '<div class="rc"><div class="rh"><div class="rav">'+r.name.split(' ').map(function(w){return w[0];}).join('')+'</div><div class="rm"><strong>'+r.name+'</strong><p>'+r.type+'</p></div><div class="rs">'+('&#9733;'.repeat(r.r))+('&#9734;'.repeat(5-r.r))+'</div></div><div class="rt">'+r.txt+'</div><span class="rpt">'+r.prod+'</span></div>';
+  }).join('');
+}
+function sub(){
+  var n=document.getElementById('rn').value.trim();
+  var t=document.getElementById('rtxt').value.trim();
+  if(!n||!t||!CR){alert('Please fill in your name, review, and select a star rating.');return;}
+  REVS.push({name:n,type:document.getElementById('rst').value,prod:document.getElementById('rp').value,r:CR,txt:t});
+  renderRevs();
+  document.getElementById('rn').value='';document.getElementById('rtxt').value='';
+  CR=0;document.querySelectorAll('.star').forEach(function(s){s.classList.remove('lit');});
+  var toast=document.getElementById('toast');
+  toast.classList.add('on');
+  setTimeout(function(){toast.classList.remove('on');},3000);
+}
+</script>
